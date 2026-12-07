@@ -35,3 +35,13 @@ Port nativo ARM64 + Vulkan para Android baseado em recompilação estática e ru
    python tools/package_apk.py
    ```
 4. Instale no aparelho via ADB ou gerenciador de arquivos e, na primeira abertura, selecione sua pasta contendo `romfs/` e `exefs/` caso ainda não esteja no armazenamento do app.
+
+## Agradecimentos & Créditos
+
+Este port para Android só foi possível graças ao trabalho pioneiro e generoso da comunidade de recompilação estática — em especial **ao pessoal do Sky Recomp**, projeto que serviu de base direta para esta adaptação:
+
+- **Equipe e comunidade do Sky Recomp:** agradecimentos especiais aos criadores e contribuidores do **Sky Recomp** pelo trabalho de recompilação estática de *The Legend of Zelda: Skyward Sword HD*, mapeamento de memória, patches e camada de compatibilidade que tornaram possível trazer este projeto para o Android.
+- **[LAS Recomp](https://github.com/peiikai/LASRecomp)** (`@peiikai`): pipeline base de levantamento estático AArch64 → C (`recomp/gen.py`, `recomp/lifter.py`, `recomp/nso.py`, `recomp/simd_c.py`), runtime CPU/kernel e fundamentos da tradução NVN → Vulkan.
+- **[MacNativeGames](https://github.com/ly05010419/MacNativeGames)** (`@jhaizhou` e contribuidores): adaptações no runtime HLE de áudio, IPC, sistema de arquivos, controle/motion fusion e replay de comandos NVN.
+- **Savage Wind Recomp** (`@Revivedx` e contribuidores), **Ryujinx (`Ryujinx.Audio`)** e **Switchbrew**: referências técnicas, algoritmos de áudio e documentação da arquitetura do Nintendo Switch citados nos módulos do runtime.
+- **Projetos Open-Source:** **SDL3**, **Vulkan Memory Allocator (VMA)**, **Dear ImGui**, **AMD FidelityFX Super Resolution 1 (FSR 1)**, **Capstone Engine**, **Unicorn Engine** e **Zstd**.
