@@ -1,4 +1,4 @@
-# skyrecomp
+# SkyRecomp Android - Versão nativa de Zelda Skyward Sword HD para Android! 
 
 Port nativo ARM64 + Vulkan para Android baseado em recompilação estática e runtime em C/Vulkan.
 
