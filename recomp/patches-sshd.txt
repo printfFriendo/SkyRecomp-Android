@@ -1,0 +1,40 @@
+# Code patches for Zelda: Skyward Sword HD main (recomp/patches.py)
+# Patch page layout (byte offsets from RT_PATCH_PAGE, set by runtime/resolution.c):
+#   +32..39: uint32_t w, h  (target output resolution)
+#   +56..59: float aspect_k (phone_aspect / (812.0 / 456.0))
+#   +64..87: uint32_t tiers[6] = {w0, h0, w1, h1, w2, h2} (dynamic resolution table in phone aspect)
+#   +88..91: float ui2d_k (2D orthographic width multiplier, phone_aspect / (812.0 / 456.0))
+#   +92..95: uint32_t res_preset (0=auto, 0x80000000|tier = force tier 0/1/2)
+
+set output TOTK_PATCH_OUTPUT 0
+set aspect TOTK_ASPECT_PATCH 0
+set dynres TOTK_DYNRES_PATCH 1
+set ui2d TOTK_UI2D_PATCH 0
+
+# Boot init (.init_array): write [page+32] (w, h) to [0x16cac94/8] before [0x2c8e430/4] max dims are latched
+site output main 106e8 b94c9508 @page:x11 29442d6a b90c950a b90c990b 2a0a03e8
+
+# Swapchain RGBA8 NVN textures (3x): read [page+32] (w) and [page+36] (h) instead of 1920x1080
+site output main 1045370 52808702 @page:x9 b9402522
+site output main 1045378 5280f001 @page:x9 b9402121
+site output main 1045568 52808702 @page:x9 b9402522
+site output main 1045570 5280f001 @page:x9 b9402121
+site output main 1045760 52808702 @page:x9 b9402522
+site output main 1045768 5280f001 @page:x9 b9402121
+
+# Dynamic resolution tier table: redirect 0x13a915c -> page+64 (0x40)
+site output main 1049ddc 90001b0b @page:x11
+site output main 1049de0 9105716b 9101016b
+
+# Live dynamic resolution tier override ([page+92]: bit31=lock, bits0..1=tier 0..2; zero-NZCV so 1049dd4 sees clean tier)
+site dynres main 1049dd0 1a88b14a 1a88b14a @page:x14 b9405dce 131f7dcd 530005ce 0a2d014a 0a0d01ce 2a0e014a
+
+# 3D perspective projection aspect ratio (EGG::Frustum::LoadPerspective & CopyToG3D):
+# widen aspect = sizeX / sizeY by [page+56] only when aspect > 1.5f using zero-NZCV NEON (keeps 1:1 shadow frustums untouched)
+site aspect main ee6b78 1e231821 1e231821 @page:x8 1e2f1000 bd403902 1e220822 7ea0e420 6e611c40 1e204001
+site aspect main ee6d68 1e211800 1e211800 @page:x8 1e2f1002 bd403903 1e230803 7ea2e402 6e601c62 1e204040
+site aspect main ee6e3c 1e311a14 1e311a14 @page:x8 1e2f1015 bd403916 1e360a96 7eb5e695 6e741ed5 1e2042b4
+
+# 2D orthographic projection aspect ratio (EGG::Frustum::CalcOrthoMargins at 0xee7024):
+# widen [left, right] symmetrically around midpoint by [page+88] only when (mFlag & 0x40) == 0 && (mSizeX / mSizeY) > 1.5f (zero-NZCV NEON)
+site ui2d main ee7024 bd000080 79407808 53061908 51000508 1e270107 2d420801 1e221821 1e2f1002 2ea2e421 0e271c27 @page:x8 bd405901 bd400062 1e2c1004 1e202845 1e223806 1e2408a5 1e2408c6 1e2108c6 1e2638a3 1e2628a5 0ea71ce6 2e621c67 2e601ca6 bd000067 bd000086

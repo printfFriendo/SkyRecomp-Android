@@ -1,0 +1,57 @@
+# Nintendo copyrighted game files (MUST NEVER BE COMMITTED)
+romfs/
+exefs/
+romfs.bin
+*.nsp
+*.xci
+*.nso
+*.npdm
+
+# Generated recompilation outputs & binaries
+build/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.apk
+*.aab
+*.dex
+*.class
+*.keystore
+*.jks
+
+# Derived shader/asset indexes and caches
+android/app/src/main/assets/shader-cache.pack
+android/app/src/main/assets/romfs-index.bin
+android/app/src/main/assets/pipeline-keys.bin
+android/app/src/main/assets/ptbr-mod/
+android/app/src/main/jniLibs/
+shader-cache/
+*.pack
+*.spv
+
+# Local logs, saves & scratch files
+logs/
+*.log
+*.sav
+*.dmp
+scratch/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+android/local.properties
+
+# Local test captures, archives & compiled debug binaries
+screen_*.png
+s_*.png
+link_crop.png
+device_maps.txt
+vkjson.json
+*.rar
+*.7z
+tools/*.spvasm
+tools/check_vk_features
+tools/test_adreno_pipe
